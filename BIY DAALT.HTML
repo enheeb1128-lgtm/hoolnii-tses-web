@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Монгол Зоогийн Газар - Дижитал Цэс</title>
+    <style>
+        :root {
+            --primary: #ff5722;
+            --primary-dark: #e64a19;
+            --secondary: #2c3e50;
+            --bg-color: #f4f6f9;
+            --card-bg: #ffffff;
+            --text-main: #2d3436;
+            --text-muted: #636e72;
+            --border-color: #e1e8ed;
+            --shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+            --radius: 16px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+        }
+
+        /* Дээд хэсэг (Header) */
+        header {
+            background: linear-gradient(135deg, #1e272e, #2f3640);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        header h1 {
+            font-size: 28px;
+            letter-spacing: 0.5px;
+            margin-bottom: 8px;
+        }
+
+        header p {
+            color: #d2dae2;
+            font-size: 14px;
+        }
+
+        /* Үндсэн контейнер */
+        .container {
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 25px;
+        }
+
+        /* Хайлт ба Шүүлтүүр хэсэг */
+        .controls {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            margin-bottom: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .search-box {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            font-size: 14px;
+            outline: none;
+            transition: border 0.2s;
+        }
+
+        .search-box input:focus {
+            border-color: var(--primary);
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 8px 14px;
+            border: 1px solid var(--border-color);
+            background: #f8f9fa;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-muted);
+            transition: all 0.2s;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        /* Хоолны жагсаалтын хэсэг */
+        .menu-section {
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        .section-title {
+            font-size: 18px;
+            margin-bottom: 18px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #f1f2f6;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        ul#food-menu {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        li.food-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px;
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            background: #ffffff;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        li.food-item:hover {
+            transform: translateY(-3px);
+            border-color: var(--primary);
+            box-shadow: 0 6px 18px rgba(255, 87, 34, 0.12);
+        }
+
+        .food-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .food-emoji {
+            font-size: 34px;
+            width: 60px;
+            height: 60px;
+            background: #fff5f2;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .food-details h3 {
+            font-size: 17px;
+            color: var(--secondary);
+            margin-bottom: 4px;
+        }
+
+        .food-details p {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+
+        .food-meta {
+            display: flex;
+            gap: 10px;
+            font-size: 12px;
+        }
+
+        .badge {
+            background: #eef2f7;
+            color: #4b6584;
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+
+        .food-right {
+            text-align: right;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            gap: 8px;
+        }
+
+        .price {
+            font-size: 17px;
+            font-weight: bold;
+            color: var(--primary);
+        }
+
+        .add-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .add-btn:hover {
+            background: var(--primary-dark);
+        }
+
+        /* Захиалгын сагсны хэсэг */
+        .cart-section {
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            height: fit-content;
+            position: sticky;
+            top: 20px;
+        }
+
+        .cart-items {
+            min-height: 150px;
+            max-height: 300px;
+            overflow-y: auto;
+            margin-bottom: 20px;
+            border-bottom: 1px dashed var(--border-color);
+            padding-bottom: 15px;
+        }
+
+        .empty-cart {
+            text-align: center;
+            color: var(--text-muted);
+            padding: 40px 0;
+            font-size: 14px;
+        }
+
+        .cart-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            font-size: 14px;
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 20px;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            padding: 14px;
+            background: #20bf6b;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .checkout-btn:hover {
+            background: #0fb9b1;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>🍔 “МОНГОЛ АМТ” ХООЛНЫ ЦЭС</h1>
+        <p>Уламжлалт болон орчин үеийн амтат хоолны дижитал цэс</p>
+    </header>
+
+    <div class="container">
+        <!-- Зүүн тал: Хайлт ба Хоолны жагсаалт -->
+        <div>
+            <div class="controls">
+                <div class="search-box">
+                    <input type="text" id="searchInput" placeholder="Хоолны нэрээр хайх...">
+                </div>
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-category="Бүгд">Бүгд</button>
+                    <button class="filter-btn" data-category="Үндсэн хоол">Үндсэн хоол</button>
+                    <button class="filter-btn" data-category="Шөлтэй хоол">Шөлтэй хоол</button>
+                    <button class="filter-btn" data-category="Зууш">Зууш</button>
+                </div>
+            </div>
+
+            <div class="menu-section">
+                <div class="section-title">
+                    <span>Өнөөдрийн цэс (5 төрөл)</span>
+                    <span id="itemCount" style="font-size: 13px; color: #636e72;">Нийт: 5</span>
+                </div>
+                <!-- Шаардлагын дагуу for...of давталтаар дүүргэх жагсаалт -->
+                <ul id="food-menu"></ul>
+            </div>
+        </div>
+
+        <!-- Баруун тал: Захиалгын сагс -->
+        <div class="cart-section">
+            <h2 class="section-title">🛒 Таны захиалга</h2>
+            <div class="cart-items" id="cartItems">
+                <div class="empty-cart">Сагс хоосон байна.<br>Хоол дээр дарж сонгоно уу.</div>
+            </div>
+            <div class="cart-total">
+                <span>Нийт дүн:</span>
+                <span id="totalPrice">0₮</span>
+            </div>
+            <button class="checkout-btn" onclick="completeOrder()">Захиалга баталгаажуулах</button>
+        </div>
+    </div>
+
+    <script>
+        // 1. Array ашиглан 5 төрлийн хоол хадгалах
+        const foods = [
+            {
+                id: 1,
+                name: "Бууз",
+                category: "Үндсэн хоол",
+                price: 2500,
+                calories: "320 ккал",
+                time: "15 мин",
+                emoji: "🥟",
+                description: "Гараар татсан шинэ үхрийн мах, сонгиноор амталсан жигнэсэн бууз."
+            },
+            {
+                id: 2,
+                name: "Хуушуур",
+                category: "Зууш",
+                price: 2000,
+                calories: "380 ккал",
+                time: "10 мин",
+                emoji: "🥙",
+                description: "Гаднаа шаржигнуур, дотроо шүүслэг хонины махтай халуун хуушуур."
+            },
+            {
+                id: 3,
+                name: "Цуйван",
+                category: "Үндсэн хоол",
+                price: 12000,
+                calories: "650 ккал",
+                time: "20 мин",
+                emoji: "🍜",
+                description: "Гэрийн аргаар элдэж хэрчсэн гурил, үхрийн мах, шинэ ногоотой хуурга."
+            },
+            {
+                id: 4,
+                name: "Банштай цай",
+                category: "Шөлтэй хоол",
+                price: 9500,
+                calories: "410 ккал",
+                time: "15 мин",
+                emoji: "🍲",
+                description: "Борц, шар тос, сүүтэй хийцэлсэн халуун цайнд чанасан банш."
+            },
+            {
+                id: 5,
+                name: "Хорхог",
+                category: "Үндсэн хоол",
+                price: 25000,
+                calories: "820 ккал",
+                time: "30 мин",
+                emoji: "🍖",
+                description: "Улайсгасан чулуунд битүү жигнэж болгосон зөөлөн хонины мах, ногоо."
+            }
+        ];
+
+        const menuList = document.getElementById("food-menu");
+        const searchInput = document.getElementById("searchInput");
+        const filterBtns = document.querySelectorAll(".filter-btn");
+        const itemCount = document.getElementById("itemCount");
+        let cart = [];
+
+        // Хоолны цэсийг дэлгэцэнд харуулах функц
+        function renderMenu(foodArray) {
+            menuList.innerHTML = "";
+            itemCount.textContent = `Нийт: ${foodArray.length}`;
+
+            // 2. for...of ашиглан жагсаалтаар HTML-д харуулах
+            for (const food of foodArray) {
+                const li = document.createElement("li");
+                li.className = "food-item";
+
+                li.innerHTML = `
+                    <div class="food-left">
+                        <div class="food-emoji">${food.emoji}</div>
+                        <div class="food-details">
+                            <h3>${food.name}</h3>
+                            <p>${food.description}</p>
+                            <div class="food-meta">
+                                <span class="badge">${food.category}</span>
+                                <span class="badge">🔥 ${food.calories}</span>
+                                <span class="badge">⏱ ${food.time}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="food-right">
+                        <span class="price">${food.price.toLocaleString()}₮</span>
+                        <button class="add-btn">+ Сагсанд нэмэх</button>
+                    </div>
+                `;
+
+                // 3. Хоол дээр дарахад тухайн нэрийг alert()-аар гаргах
+                li.addEventListener("click", function() {
+                    alert("Сонгосон хоол: " + food.name);
+                    addToCart(food);
+                });
+
+                menuList.appendChild(li);
+            }
+        }
+
+        // Сагсанд хоол нэмэх функц
+        function addToCart(food) {
+            const existing = cart.find(item => item.id === food.id);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                cart.push({ ...food, qty: 1 });
+            }
+            updateCartUI();
+        }
+
+        // Сагсны харагдацыг шинэчлэх
+        function updateCartUI() {
+            const cartContainer = document.getElementById("cartItems");
+            const totalEl = document.getElementById("totalPrice");
+            
+            if (cart.length === 0) {
+                cartContainer.innerHTML = '<div class="empty-cart">Сагс хоосон байна.<br>Хоол дээр дарж сонгоно уу.</div>';
+                totalEl.textContent = "0₮";
+                return;
+            }
+
+            cartContainer.innerHTML = "";
+            let total = 0;
+
+            for (const item of cart) {
+                total += item.price * item.qty;
+                const row = document.createElement("div");
+                row.className = "cart-row";
+                row.innerHTML = `
+                    <span>${item.emoji} <b>${item.name}</b> x${item.qty}</span>
+                    <span>${(item.price * item.qty).toLocaleString()}₮</span>
+                `;
+                cartContainer.appendChild(row);
+            }
+
+            totalEl.textContent = total.toLocaleString() + "₮";
+        }
+
+        // Захиалга баталгаажуулах
+        function completeOrder() {
+            if (cart.length === 0) {
+                alert("Та эхлээд цэснээс хоол сонгоно уу!");
+                return;
+            }
+            alert("Таны захиалга амжилттай баталгаажлаа! Баярлалаа.");
+            cart = [];
+            updateCartUI();
+        }
+
+        // Хайлт хийх үйлдэл
+        searchInput.addEventListener("input", (e) => {
+            const keyword = e.target.value.toLowerCase();
+            const filtered = foods.filter(f => f.name.toLowerCase().includes(keyword));
+            renderMenu(filtered);
+        });
+
+        // Ангиллаар шүүх үйлдэл
+        filterBtns.forEach(btn => {
+            btn.addEventListener("click", () => {
+                filterBtns.forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+
+                const cat = btn.getAttribute("data-category");
+                if (cat === "Бүгд") {
+                    renderMenu(foods);
+                } else {
+                    const filtered = foods.filter(f => f.category === cat);
+                    renderMenu(filtered);
+                }
+            });
+        });
+
+        // Анх хуудас ачаалахад цэсийг харуулах
+        renderMenu(foods);
+    </script>
+</body>
+</html>
